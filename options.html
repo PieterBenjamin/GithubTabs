@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PR Tab Status — settings</title>
+  <style>
+    :root {
+      --bg: #0d1117; --panel: #161b22; --border: #30363d;
+      --text: #e6edf3; --muted: #8d96a0;
+      --green: #3fb950; --red: #f85149; --accent: #2f81f7;
+    }
+    body {
+      background: var(--bg); color: var(--text);
+      font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif;
+      max-width: 560px; margin: 40px auto; padding: 0 20px;
+    }
+    h1 { font-size: 18px; font-weight: 600; }
+    p { color: var(--muted); }
+    code { background: var(--panel); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-top: 16px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="password"], input[type="text"] {
+      width: 100%; box-sizing: border-box; padding: 8px 10px;
+      background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
+      font-family: ui-monospace, monospace;
+    }
+    button {
+      margin-top: 12px; margin-right: 8px; padding: 7px 14px;
+      border-radius: 6px; border: 1px solid var(--border);
+      background: #21262d; color: var(--text); font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: #238636; border-color: #2ea043; }
+    #result { margin-top: 12px; font-family: ui-monospace, monospace; font-size: 13px; }
+    #result.ok { color: var(--green); }
+    #result.err { color: var(--red); }
+    .legend { display: grid; grid-template-columns: 24px 1fr; gap: 8px 10px; align-items: center; margin-top: 8px; }
+    .legend img { width: 20px; height: 20px; }
+    .legend span { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>PR Tab Status</h1>
+  <p>Without a token, public PRs update every ~10 minutes (GitHub's anonymous
+  rate limit). Add a token to poll every minute and to see private repos.</p>
+
+  <div class="card">
+    <label for="token">GitHub personal access token</label>
+    <input id="token" type="password" placeholder="github_pat_… or ghp_…" autocomplete="off">
+    <p style="margin-bottom:0">Fine-grained token: read-only access to
+    <code>Pull requests</code>, <code>Checks</code> and <code>Commit statuses</code>.
+    Classic token: <code>repo</code> scope. Stored only in this browser's
+    extension storage; sent only to <code>api.github.com</code>.</p>
+    <button id="save" class="primary">Save</button>
+    <button id="test">Test token</button>
+    <button id="clear">Clear</button>
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <label>Favicon legend</label>
+    <div class="legend" id="legend"></div>
+  </div>
+
+  <script src="src/favicon.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

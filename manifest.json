@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "PR Tab Status",
+  "version": "0.1.0",
+  "description": "Shows GitHub pull request status (CI passing/failing, changes requested, approved, merged) in the tab favicon.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://github.com/*"],
+      "js": ["src/favicon.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
