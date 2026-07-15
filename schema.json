@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "github_token": {
+      "type": "string",
+      "description": "Org-provisioned GitHub token used by all installs. Prefer a read-only fine-grained token (Pull requests, Checks, Commit statuses). Overrides any user-supplied token."
+    },
+    "oauth_client_id": {
+      "type": "string",
+      "description": "GitHub OAuth App client ID for the 'Sign in with GitHub' device flow. Overrides the built-in default."
+    }
+  }
+}

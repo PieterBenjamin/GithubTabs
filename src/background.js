@@ -43,10 +43,19 @@ async function forcePoll(tabId) {
   pollTab(tabId);
 }
 
+async function getToken() {
+  // Org-provisioned token (Chrome managed storage / enterprise policy)
+  // takes precedence; fall back to the user's own token (OAuth or PAT).
+  const managed = await chrome.storage.managed.get("github_token").catch(() => ({}));
+  if (managed && managed.github_token) return managed.github_token;
+  const { token } = await chrome.storage.local.get("token");
+  return token;
+}
+
 async function pollTab(tabId) {
-  const [watched, { token }] = await Promise.all([
+  const [watched, token] = await Promise.all([
     getWatched(),
-    chrome.storage.local.get("token"),
+    getToken(),
   ]);
   const entry = watched[tabId];
   if (!entry) return;

@@ -44,6 +44,26 @@
   <p>Without a token, public PRs update every ~10 minutes (GitHub's anonymous
   rate limit). Add a token to poll every minute and to see private repos.</p>
 
+  <div class="card" id="managed-banner" style="display:none">
+    <label>Managed by your organization</label>
+    <p style="margin-bottom:0">Your admin has provisioned a GitHub token via
+    policy. No setup needed — you're done. (A personal token below would be
+    ignored while the managed one is present.)</p>
+  </div>
+
+  <div class="card" id="oauth-card" style="display:none">
+    <label>Sign in with GitHub (recommended)</label>
+    <p>One-time setup: click below, then enter the code on GitHub. No tokens
+    to create or paste.</p>
+    <button id="signin" class="primary">Sign in with GitHub</button>
+    <div id="device-code" style="display:none; margin-top:12px">
+      <p style="margin:0 0 6px">Enter this code at
+      <a id="verify-link" target="_blank" style="color:var(--accent)"></a>:</p>
+      <div id="user-code" style="font:700 28px ui-monospace,monospace; letter-spacing:4px"></div>
+      <p id="oauth-status" style="margin-bottom:0">Waiting for you to authorize…</p>
+    </div>
+  </div>
+
   <div class="card">
     <label for="token">GitHub personal access token</label>
     <input id="token" type="password" placeholder="github_pat_… or ghp_…" autocomplete="off">
@@ -63,6 +83,7 @@
   </div>
 
   <script src="src/favicon.js"></script>
+  <script src="src/config.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

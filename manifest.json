@@ -3,7 +3,10 @@
   "name": "PR Tab Status",
   "version": "0.1.0",
   "description": "Shows GitHub pull request status (CI passing/failing, changes requested, approved, merged) in the tab favicon.",
-  "permissions": ["storage", "alarms"],
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
   "host_permissions": [
     "https://github.com/*",
     "https://api.github.com/*"
@@ -14,8 +17,13 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://github.com/*"],
-      "js": ["src/favicon.js", "src/content.js"],
+      "matches": [
+        "https://github.com/*"
+      ],
+      "js": [
+        "src/favicon.js",
+        "src/content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
@@ -24,5 +32,9 @@
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA+h0yzLSNqb7vpZt6DI/oit0kNBnmniSTa6bqTDLy1s2UijB4m128t+dJz1zmOWwH+E0ppjRcnvdrcK7OpTnMtqmb3ThMNtkXRNW12QpodkqkHcTnJ2E5w3bqneHdaEqTx6AHqt1SP9Vm5D1MEHeoQmOMNQMvehWk4s5udwsGfAqdNjsRI4lwG1bSQLE6e4k4Vv5kxa5NkVdI4m+HWjn6bGEMUbbj1Al5AmT0e5jahqPrsmKUEV2L5+YAYEn8ce8gzYbCHKyWJpnoBNebsKh/EzsvseIbkpAJgTUuqkF4sqE6Z6hxx2tE0nbmUcljGZs/QhAZ1ii4A3jEJPnNZ24dRQIDAQAB",
+  "storage": {
+    "managed_schema": "schema.json"
   }
 }
