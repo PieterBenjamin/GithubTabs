@@ -104,3 +104,27 @@ test("URL parsing", () => {
   assert.equal(parsePrPath("/rails/rails/pulls"), null);
   assert.equal(parsePrPath("/rails/rails/issues/12345"), null);
 });
+
+test("merge conflict → conflict badge", () => {
+  const pr = { state: "open", merged: false, draft: false, mergeable: false, mergeable_state: "dirty" };
+  assert.equal(computeBadge({ pr, reviews: [], checkRuns: { check_runs: [] } }), "conflict");
+});
+
+test("conflict loses to failing CI and changes requested", () => {
+  const pr = { state: "open", merged: false, draft: false, mergeable_state: "dirty" };
+  const failing = { check_runs: [{ status: "completed", conclusion: "failure" }] };
+  assert.equal(computeBadge({ pr, reviews: [], checkRuns: failing }), "ci_failing");
+  const cr = [{ user: { login: "a" }, state: "CHANGES_REQUESTED", submitted_at: "2026-01-01T00:00:00Z" }];
+  assert.equal(computeBadge({ pr, reviews: cr, checkRuns: { check_runs: [] } }), "changes_requested");
+});
+
+test("mergeable null (still computing) is not a conflict", () => {
+  const pr = { state: "open", merged: false, draft: false, mergeable: null, mergeable_state: "unknown" };
+  assert.equal(computeBadge({ pr, reviews: [], checkRuns: { check_runs: [] } }), "open");
+});
+
+test("conflict beats pending CI", () => {
+  const pr = { state: "open", merged: false, draft: false, mergeable_state: "dirty" };
+  const pending = { check_runs: [{ status: "in_progress", conclusion: null }] };
+  assert.equal(computeBadge({ pr, reviews: [], checkRuns: pending }), "conflict");
+});

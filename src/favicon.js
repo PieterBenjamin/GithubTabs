@@ -7,6 +7,7 @@ const PRTS_STYLES = {
   ci_failing:        { bg: "#cf222e", glyph: "cross" },       // red X
   changes_requested: { bg: "#bc4c00", glyph: "diff" },        // orange +/-
   ci_pending:        { bg: "#bf8700", glyph: "dot" },         // yellow dot
+  conflict:          { bg: "#82071e", glyph: "bang" },        // dark red !
   merged:            { bg: "#8250df", glyph: "merge" },       // purple merge arrow
   open:              { bg: "#0969da", glyph: "dot" },         // blue dot: open, no signal yet
   closed:            { bg: "#59636e", glyph: "cross" },       // gray X
@@ -73,6 +74,15 @@ function prtsDrawFavicon(badge, doc) {
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(22, 18, 3.2, 0, Math.PI * 2);         // merge node
+      ctx.fill();
+      break;
+    case "bang":
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(16, 8); ctx.lineTo(16, 18);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(16, 24.5, 2.4, 0, Math.PI * 2);
       ctx.fill();
       break;
     case "question":

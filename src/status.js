@@ -75,6 +75,11 @@ export function computeBadge({ pr, reviews, checkRuns, combinedStatus }) {
 
   const ci = ciState(checkRuns, combinedStatus);
   if (ci === "failing") return "ci_failing";
+
+  // mergeable is null while GitHub computes it in the background; only
+  // "dirty" / explicit false signals a real conflict.
+  if (pr.mergeable_state === "dirty" || pr.mergeable === false) return "conflict";
+
   if (ci === "pending") return "ci_pending";
 
   if (review === "approved") return "approved";

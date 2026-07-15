@@ -16,7 +16,7 @@ approved, merged, closed.
   favicon and pins it against GitHub's own dynamic favicon updates with a
   MutationObserver on `<head>`.
 
-Badge priority: merged > closed > changes requested > checks failing >
+Badge priority: merged > closed > changes requested > checks failing > merge conflicts >
 checks running > approved > checks passing > draft > open (neutral blue dot).
 
 ## Install (unpacked, for development)
@@ -39,6 +39,7 @@ checks running > approved > checks passing > draft > open (neutral blue dot).
 | 6 | Running checks | Push a commit, look while CI runs | Yellow circle, dot |
 | 7 | Merged | Open an already-merged PR | Purple circle, merge glyph |
 | 8 | Closed | Open a closed-unmerged PR | Gray circle, X |
+| 8a | Merge conflict | Open a PR with conflicting changes | Dark red circle, ! |
 | 8b | Open, no signal | Open a PR with no reviews and no CI | Blue circle, dot |
 | 9 | Live transition | Keep a PR tab in the background while CI finishes | Icon flips within ~1 min (token) without touching the tab |
 | 10 | SPA navigation | From a PR, click to another PR via the repo's PR list (no full reload) | Icon updates to the new PR; leaves PR page → GitHub's own favicon returns |
@@ -109,3 +110,42 @@ html = re.sub(r"<script>\n/\* Inlined from src/favicon\.js.*?</script>",
 open("preview.html", "w").write(html)
 PY
 ```
+
+## Team rollout (one-click installs)
+
+Auth resolution order: **managed policy token → user's own token (OAuth
+sign-in or pasted PAT) → anonymous**.
+
+### Option A — per-user "Sign in with GitHub" (recommended)
+
+One-time maintainer setup:
+1. github.com → Settings → Developer settings → **GitHub Apps → New GitHub App** — read-only permissions (Pull requests, Checks, Commit statuses), webhook inactive
+   (homepage/callback URL values don't matter for device flow).
+2. In the app settings, check **Enable Device Flow**.
+3. Paste the Client ID into `src/config.js` and republish.
+
+Each teammate's one-time setup: extension options → **Sign in with GitHub**
+→ enter the 8-character code GitHub shows → done. No PATs, no copy-paste,
+no client secret anywhere.
+
+### Option B — zero user action via managed storage
+
+IT provisions one long-lived **read-only** token (fine-grained: Pull
+requests + Checks + Commit statuses on the relevant repos) and pushes it by
+policy. In Google Admin console: Devices → Chrome → Apps & extensions →
+select this extension → **Policy for extensions**:
+
+```json
+{
+  "github_token": { "Value": "github_pat_XXXX" },
+  "oauth_client_id": { "Value": "Iv1.XXXX" }
+}
+```
+
+Every install picks it up silently; the options page shows a "Managed by
+your organization" banner. Trade-offs to clear with security first: the
+token is shared (one API identity for the whole team) and readable by any
+user of the extension via DevTools. Keep it read-only and narrowly scoped.
+
+Options A and B compose: push only `oauth_client_id` via policy to keep
+per-user identity with zero maintainer republish.
