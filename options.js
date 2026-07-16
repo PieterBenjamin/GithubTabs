@@ -68,14 +68,14 @@ for (const [badge, label] of LEGEND) {
   legend.append(img, span);
 }
 
-// ---------------- Sign in with GitHub (OAuth device flow) ----------------
-// Runs entirely in this page: no backend, no client secret. Requires a
-// client ID from src/config.js or managed storage ("oauth_client_id").
+// ---------------- Sign in with GitHub (GitHub App device flow) ----------------
+// Runs entirely in this page: no backend, no client secret. Requires the GitHub App
+// client ID from src/config.js or managed storage ("github_app_client_id").
 
 async function prtsClientId() {
-  const managed = await chrome.storage.managed.get("oauth_client_id").catch(() => ({}));
-  return (managed && managed.oauth_client_id) ||
-         (typeof PRTS_OAUTH_CLIENT_ID !== "undefined" && PRTS_OAUTH_CLIENT_ID) || "";
+  const managed = await chrome.storage.managed.get("github_app_client_id").catch(() => ({}));
+  return (managed && managed.github_app_client_id) ||
+         (typeof PRTS_GITHUB_APP_CLIENT_ID !== "undefined" && PRTS_GITHUB_APP_CLIENT_ID) || "";
 }
 
 async function prtsInitAuthCards() {
@@ -84,7 +84,7 @@ async function prtsInitAuthCards() {
     $("managed-banner").style.display = "";
     return; // org token wins; keep the UI minimal
   }
-  if (await prtsClientId()) $("oauth-card").style.display = "";
+  if (await prtsClientId()) $("app-signin-card").style.display = "";
 }
 prtsInitAuthCards();
 
@@ -102,12 +102,10 @@ const post = async (url, body) => {
 
 $("signin").addEventListener("click", async () => {
   const client_id = await prtsClientId();
-  const status = $("oauth-status");
+  const status = $("signin-status");
   try {
     $("signin").disabled = true;
-    const scope = (typeof PRTS_OAUTH_SCOPE !== "undefined" && PRTS_OAUTH_SCOPE) || "";
-    const body = scope ? { client_id, scope } : { client_id };
-    const d = await post(`${GH}/login/device/code`, body);
+    const d = await post(`${GH}/login/device/code`, { client_id });
     $("user-code").textContent = d.user_code;
     const link = $("verify-link");
     link.href = d.verification_uri;

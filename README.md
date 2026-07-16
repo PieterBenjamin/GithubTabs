@@ -113,7 +113,7 @@ PY
 
 ## Team rollout (one-click installs)
 
-Auth resolution order: **managed policy token → user's own token (OAuth
+Auth resolution order: **managed policy token → user's own token (sign-in
 sign-in or pasted PAT) → anonymous**.
 
 ### Option A — per-user "Sign in with GitHub" (recommended)
@@ -138,7 +138,7 @@ select this extension → **Policy for extensions**:
 ```json
 {
   "github_token": { "Value": "github_pat_XXXX" },
-  "oauth_client_id": { "Value": "Iv1.XXXX" }
+  "github_app_client_id": { "Value": "Iv23XXXX" }
 }
 ```
 
@@ -147,5 +147,5 @@ your organization" banner. Trade-offs to clear with security first: the
 token is shared (one API identity for the whole team) and readable by any
 user of the extension via DevTools. Keep it read-only and narrowly scoped.
 
-Options A and B compose: push only `oauth_client_id` via policy to keep
+Options A and B compose: push only `github_app_client_id` via policy to keep
 per-user identity with zero maintainer republish.
