@@ -23,9 +23,10 @@ checks running > approved > checks passing > draft > open (neutral blue dot).
 
 1. `chrome://extensions` → enable **Developer mode**.
 2. **Load unpacked** → select this folder.
-3. Optional but recommended: click **Details → Extension options** and add a
-   GitHub token (fine-grained, read-only: Pull requests + Checks + Commit
-   statuses; or classic with `repo`). Use **Test token** to verify.
+3. Optional but recommended: click **Details → Extension options** and
+   **Sign in with GitHub** (device flow) to poll every minute and see private
+   repos. Requires the GitHub App client ID configured in `src/config.js`
+   (see [Team rollout](#team-rollout-one-click-installs)).
 
 ## Manual validation matrix
 
@@ -41,11 +42,11 @@ checks running > approved > checks passing > draft > open (neutral blue dot).
 | 8 | Closed | Open a closed-unmerged PR | Gray circle, X |
 | 8a | Merge conflict | Open a PR with conflicting changes | Dark red circle, ! |
 | 8b | Open, no signal | Open a PR with no reviews and no CI | Blue circle, dot |
-| 9 | Live transition | Keep a PR tab in the background while CI finishes | Icon flips within ~1 min (token) without touching the tab |
+| 9 | Live transition | Keep a PR tab in the background while CI finishes | Icon flips within ~1 min (signed in) without touching the tab |
 | 10 | SPA navigation | From a PR, click to another PR via the repo's PR list (no full reload) | Icon updates to the new PR; leaves PR page → GitHub's own favicon returns |
 | 11 | Favicon fight | On a PR page, wait for GitHub's native favicon update | Ours stays (MutationObserver re-asserts) |
-| 12 | No token, private repo | Remove token, open private PR | Gray "?" (status unavailable) |
-| 13 | Bad token | Save a revoked token | Gray "?", Test token reports the error |
+| 12 | Signed out, private repo | Sign out, open private PR | Gray "?" (status unavailable) |
+| 13 | Revoked token | Sign in, then revoke the app's authorization on GitHub | Gray "?" (status unavailable) |
 | 14a | Many tabs | 20+ PR tabs open for an hour | No rate-limit errors (check service worker console) |
 
 Good public PRs for cases 1–8: any busy repo's PR list filtered by
@@ -113,8 +114,8 @@ PY
 
 ## Team rollout (one-click installs)
 
-Auth resolution order: **managed policy token → user's own token (sign-in
-sign-in or pasted PAT) → anonymous**.
+Auth resolution order: **managed policy token → user's own token (GitHub
+sign-in) → anonymous**.
 
 ### Option A — per-user "Sign in with GitHub" (recommended)
 
