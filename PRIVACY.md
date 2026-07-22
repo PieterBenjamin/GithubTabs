@@ -12,10 +12,10 @@ remote servers of its own, and no accounts.
 
 ## What the extension stores, and where
 
-- **GitHub access token (optional).** If you sign in with GitHub, the token
-  issued by the device-flow authorization is stored locally via
-  `chrome.storage.local` on your device and sent only to `api.github.com` to
-  authenticate API requests. It never leaves your machine otherwise.
+- **GitHub personal access token (optional).** If you provide one, it is
+  stored locally via `chrome.storage.local` on your device and sent only to
+  `api.github.com` to authenticate API requests. It never leaves your machine
+  otherwise.
 - **Per-tab PR state** (which tabs show which PR, last known status, ETags).
   Stored in `chrome.storage.session`; discarded when the browser closes.
 
